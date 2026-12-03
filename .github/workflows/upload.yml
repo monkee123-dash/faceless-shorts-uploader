@@ -1,0 +1,25 @@
+name: Upload to YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Queue folder, e.g. queue/charts/isaac-italy"
+        required: true
+      privacy:
+        description: "private, unlisted or public"
+        default: private
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    environment: youtube-approval   # add yourself as a required reviewer: this is the one-click approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python upload_youtube.py "${{ inputs.folder }}" --privacy "${{ inputs.privacy }}"
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN_CHARTS: ${{ secrets.YOUTUBE_REFRESH_TOKEN_CHARTS }}
+          YOUTUBE_REFRESH_TOKEN_PARADOX: ${{ secrets.YOUTUBE_REFRESH_TOKEN_PARADOX }}
