@@ -6,4 +6,4 @@ Uploads finished Shorts to YouTube from GitHub Actions. Nothing runs without you
 3. Approve the run (environment `youtube-approval`). The video uploads private by default.
 
 Setup (once): add repo secrets YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN_CHARTS, YOUTUBE_REFRESH_TOKEN_PARADOX; create environment `youtube-approval` with yourself as required reviewer.
-Instagram: not automated (no trending sounds via API). Videos + captions are handed off to iCloud for posting in the app.
+Instagram: not automated (no trending sounds via API). `python prep_instagram.py queue/<brand>/<slug> <out_dir>` makes a folder with video.mp4 + caption.txt to drop in iCloud; add the sound in the app, paste the caption, post.
